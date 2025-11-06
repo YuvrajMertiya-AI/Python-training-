@@ -1,0 +1,569 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------- PACKAGES ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{times}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+
+% ---------- SETTINGS ----------
+\setstretch{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Python Training Report}
+\fancyhead[R]{Yuvraj Singh Mertiya}
+\fancyfoot[C]{\thepage}
+
+% REDUCE SPACING FOR SECTION HEADINGS
+\titlespacing*{\chapter}{0pt}{-20pt}{10pt}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gray!10},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    captionpos=b
+}
+
+
+% ---------- START DOCUMENT ----------
+\begin{document}
+
+% ---------- TITLE PAGE ----------
+\begin{titlepage}
+    \centering
+    {\Huge \textbf{Summer Internship on Python Programming}} \\
+    \vspace{2cm}
+    
+    % College Logo - replace with actual logo file
+    \includegraphics[width=0.5\textwidth]{images/logo.jpeg}\par
+    \vspace{2cm}
+    
+    % Two-column layout for Submitted To and Submitted By
+    \begin{minipage}[t]{0.45\textwidth}
+        \begin{flushleft}
+            \textbf{Submitted To:} \\
+            \vspace{0.5cm}
+            \textbf{Mr. ANURAG SHARMA \\
+            Assistant Professor\\
+            Department : CSE\\}
+            Sri Balaji College Of Engineering \& Technology\\
+            Jaipur
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \begin{flushright}
+            \textbf{Submitted By:} \\
+            \vspace{0.5cm}
+            \textbf{YUVRAJ SINGH MERTIYA} \\
+            \textbf{B.Tech. IV Semester} \\
+            \textbf{Computer Science and Engineering} \\
+            Sri Balaji College of Engineering \& Technology \\
+            Jaipur
+        \end{flushright}
+    \end{minipage}\\[2cm]
+    \Large\textbf{Rajasthan Technical University}\\[1cm]
+    \Large\text{Session: 2025-2026}
+\end{titlepage}
+
+% ---------- CERTIFICATE PAGE ----------
+\chapter*{Certificate}
+\begin{center}
+\fbox{\includegraphics[width=17cm,height=1\textheight,keepaspectratio]{images/certificate.pdf}}\\[1cm]
+\Huge\textbf{Awarded to Yuvraj Singh Mertiya}
+\end{center}
+
+\newpage
+
+% ---------- ACKNOWLEDGMENT ----------
+\chapter*{Acknowledgment}
+\large{I would like to thank the \textbf{Department of Technical Education, Government of Rajasthan}, and the \textbf{Centre for Electronic Governance (CEG), Jaipur}, for providing this internship opportunity in Python Programming.  
+I also thank my college, \textbf{Sri Balaji College of Engineering and Technology, Jaipur}, for the academic support and motivation to learn practically.  
+A special thanks to my mentors and trainers who guided me through every concept of Python with patience and clarity.}
+
+\newpage
+
+% ---------- ABSTRACT ----------
+\chapter*{Abstract}
+\large{This report summarizes the six-week internship on \textbf{Python Programming} conducted at CEG, Jaipur.  
+The training covered Python fundamentals, data types, functions, control structures, file handling, data structures, object-oriented programming, and libraries like NumPy, Pandas, Tkinter, and Matplotlib.  
+The internship ended with a project titled \textbf{``Citizen Data Entry and Visualization System''}, demonstrating data automation and visualization using Python.
+
+This internship enhanced problem-solving skills, logical thinking, and understanding of software development processes. The report provides detailed insights into each topic learned, along with examples and code snippets.}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ---------- CHAPTER 1 ----------
+\chapter{Introduction to Internship and Python}
+\section{About the Internship}
+The six-week Python internship organized by the Centre for Electronic Governance (CEG), Jaipur, provided practical exposure to modern programming practices.  
+Students learned to write, test, and deploy Python programs while understanding real-world use cases such as data processing and GUI development.
+
+\section{About Python}
+Python is a high-level, interpreted, and dynamically typed language. It emphasizes readability and simplicity.
+
+\subsection*{Example: Hello World}
+\begin{lstlisting}[language=Python]
+print("Hello, World!")
+\end{lstlisting}
+
+This simple line displays text output on the screen — a fundamental first step in programming.
+
+\section{Why Python for Internship}
+\begin{itemize}
+    \item Easy syntax – readable and concise.
+    \item Huge library support for data, AI, and automation.
+    \item Industry relevance for software, analytics, and research.
+\end{itemize}
+
+% ---------- CHAPTER 2 ----------
+\chapter{Python Basics and Syntax}
+Python syntax defines how code is structured. Proper indentation is crucial — it replaces braces used in other languages.
+
+\section{Comments}
+Comments help explain code.  
+\begin{lstlisting}[language=Python]
+# This is a single-line comment
+"""
+This is
+a multi-line comment
+"""
+\end{lstlisting}
+
+\section{Variables}
+Variables store data for use in programs. They don't need explicit type declarations.
+\begin{lstlisting}[language=Python]
+name = "Yuvraj"
+age = 21
+print(name, age)
+\end{lstlisting}
+
+\section{Input and Output}
+\begin{lstlisting}[language=Python]
+user = input("Enter your name: ")
+print("Welcome", user)
+\end{lstlisting}
+
+% ---------- CHAPTER 3 ----------
+\chapter{Data Types and Variables}
+\section{Common Data Types}
+Python provides several built-in data types:
+\begin{itemize}
+  \item \textbf{int} – integer values
+  \item \textbf{float} – decimal values
+  \item \textbf{str} – text or characters
+  \item \textbf{bool} – True/False
+\end{itemize}
+
+\subsection*{Example}
+\begin{lstlisting}[language=Python]
+x = 10        # int
+y = 5.5       # float
+name = "Raj"  # str
+flag = True   # bool
+print(type(y))
+\end{lstlisting}
+
+\section{Type Conversion}
+\begin{lstlisting}[language=Python]
+num = 5
+result = float(num)
+print(result)
+\end{lstlisting}
+
+\section{Strings and Operations}
+\begin{lstlisting}[language=Python]
+text = "Python"
+print(text.upper())
+print(text[::-1])  # reverse
+\end{lstlisting}
+
+% ---------- CHAPTER 4 ----------
+\chapter{Operators and Expressions}
+Operators perform operations on values or variables.
+
+\section{Arithmetic Operators}
+\begin{lstlisting}[language=Python]
+a, b = 10, 3
+print(a + b, a - b, a * b, a / b, a % b)
+\end{lstlisting}
+
+\section{Comparison Operators}
+\begin{lstlisting}[language=Python]
+x, y = 10, 5
+print(x > y, x == y, x != y)
+\end{lstlisting}
+
+\section{Logical Operators}
+\begin{lstlisting}[language=Python]
+a, b = True, False
+print(a and b, a or b, not a)
+\end{lstlisting}
+
+\section{Assignment and Identity Operators}
+\begin{lstlisting}[language=Python]
+x = 7
+y = x
+print(x is y)
+\end{lstlisting}
+
+\newpage
+% ---------- CHAPTER 5 ----------
+\chapter{Control Flow and Loops}
+Control flow statements decide which parts of code execute. Python provides conditional and looping statements.
+
+\section{If–Else Statements}
+\begin{lstlisting}[language=Python]
+x = 10
+if x > 0:
+    print("Positive")
+else:
+    print("Non-positive")
+\end{lstlisting}
+
+\section{Nested Conditions}
+\begin{lstlisting}[language=Python]
+num = 15
+if num > 0:
+    if num % 2 == 0:
+        print("Even positive")
+    else:
+        print("Odd positive")
+\end{lstlisting}
+
+\section{Loops}
+Loops repeat code blocks.
+
+\subsection*{For Loop}
+\begin{lstlisting}[language=Python]
+for i in range(5):
+    print("Iteration", i)
+\end{lstlisting}
+
+\subsection*{While Loop}
+\begin{lstlisting}[language=Python]
+count = 1
+while count <= 3:
+    print(count)
+    count += 1
+\end{lstlisting}
+
+\section{Break and Continue}
+\begin{lstlisting}[language=Python]
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)
+\end{lstlisting}
+
+% ---------- CHAPTER 6 ----------
+\chapter{Functions and Modules}
+Functions group reusable code. They improve organization and readability.
+
+\section{Defining Functions}
+\begin{lstlisting}[language=Python]
+def greet(name):
+    print("Hello", name)
+
+greet("Ravi")
+\end{lstlisting}
+
+\section{Return Statement}
+\begin{lstlisting}[language=Python]
+def add(a, b):
+    return a + b
+
+print(add(3, 7))
+\end{lstlisting}
+
+\section{Default and Keyword Arguments}
+\begin{lstlisting}[language=Python]
+def power(base, exp=2):
+    return base ** exp
+
+print(power(3))
+print(power(2, 5))
+\end{lstlisting}
+
+\section{Modules and Imports}
+\begin{lstlisting}[language=Python]
+import math
+print(math.sqrt(25))
+\end{lstlisting}
+
+% ---------- CHAPTER 7 ----------
+\chapter{File Handling}
+File handling allows reading and writing data permanently.
+
+\section{Writing to a File}
+\begin{lstlisting}[language=Python]
+file = open("data.txt", "w")
+file.write("This is a test file.")
+file.close()
+\end{lstlisting}
+
+\section{Reading a File}
+\begin{lstlisting}[language=Python]
+file = open("data.txt", "r")
+print(file.read())
+file.close()
+\end{lstlisting}
+
+\section{With Statement (Recommended)}
+\begin{lstlisting}[language=Python]
+with open("info.txt", "w") as f:
+    f.write("Safe file handling")
+\end{lstlisting}
+
+\section{CSV Example}
+\begin{lstlisting}[language=Python]
+import csv
+with open("records.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Name", "Age"])
+    writer.writerow(["Raj", 21])
+\end{lstlisting}
+
+% ---------- CHAPTER 8 ----------
+\chapter{Data Structures in Python}
+Python provides flexible structures to store and manipulate data.
+
+\section{Lists}
+\begin{lstlisting}[language=Python]
+fruits = ["apple", "banana", "mango"]
+fruits.append("orange")
+print(fruits)
+\end{lstlisting}
+
+\section{Tuples}
+Immutable ordered collections.
+\begin{lstlisting}[language=Python]
+coordinates = (10, 20)
+print(coordinates[0])
+\end{lstlisting}
+
+\section{Sets}
+Unordered unique collections.
+\begin{lstlisting}[language=Python]
+numbers = {1, 2, 3, 3}
+print(numbers)  # duplicates removed
+\end{lstlisting}
+
+\section{Dictionaries}
+Key–value pairs for fast lookups.
+\begin{lstlisting}[language=Python]
+student = {"name": "Aman", "age": 20}
+print(student["name"])
+\end{lstlisting}
+
+% ---------- CHAPTER 9 ----------
+\chapter{Object-Oriented Programming (OOP)}
+OOP helps structure programs using objects that combine data and behavior.
+
+\section{Classes and Objects}
+\begin{lstlisting}[language=Python]
+class Student:
+    def __init__(self, name, roll):
+        self.name = name
+        self.roll = roll
+
+    def show(self):
+        print(self.name, self.roll)
+
+s1 = Student("Yuvraj", 101)
+s1.show()
+\end{lstlisting}
+
+\section{Inheritance}
+\begin{lstlisting}[language=Python]
+class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+d = Dog()
+d.speak()
+d.bark()
+\end{lstlisting}
+
+\section{Encapsulation}
+\begin{lstlisting}[language=Python]
+class Bank:
+    def __init__(self):
+        self.__balance = 1000
+
+b = Bank()
+# print(b.__balance)  # not accessible
+\end{lstlisting}
+
+\section{Polymorphism}
+\begin{lstlisting}[language=Python]
+class Bird:
+    def fly(self):
+        print("Flying high")
+
+class Penguin(Bird):
+    def fly(self):
+        print("Can't fly, swims instead")
+
+for bird in [Bird(), Penguin()]:
+    bird.fly()
+\end{lstlisting}
+
+\newpage
+% ---------- CHAPTER 10 ----------
+\chapter{Important Python Libraries}
+Libraries make Python powerful by extending its core capabilities.
+
+\section{NumPy}
+Used for numerical computation and array operations.
+\begin{lstlisting}[language=Python]
+import numpy as np
+arr = np.array([1, 2, 3, 4])
+print("Mean:", np.mean(arr))
+\end{lstlisting}
+
+\section{Pandas}
+For data manipulation and analysis.
+\begin{lstlisting}[language=Python]
+import pandas as pd
+data = {"Name": ["Ravi", "Sita"], "Age": [20, 22]}
+df = pd.DataFrame(data)
+print(df.head())
+\end{lstlisting}
+
+\section{Matplotlib}
+Used for data visualization.
+\begin{lstlisting}[language=Python]
+import matplotlib.pyplot as plt
+plt.plot([1, 2, 3], [2, 4, 6])
+plt.title("Simple Graph")
+plt.show()
+\end{lstlisting}
+
+\section{Tkinter}
+For GUI (Graphical User Interface) applications.
+\begin{lstlisting}[language=Python]
+from tkinter import *
+win = Tk()
+Label(win, text="Welcome to Python GUI").pack()
+win.mainloop()
+\end{lstlisting}
+
+% ---------- CHAPTER 11 ----------
+\chapter{Final Project: Citizen Data Entry and Visualization System}
+This project demonstrates how Python can automate simple administrative tasks.
+
+\section{Objective}
+To build a user-friendly GUI that collects citizen data, stores it, and visualizes basic statistics.
+
+\section{Modules Used}
+\begin{itemize}
+  \item \textbf{Tkinter} – for graphical interface  
+  \item \textbf{Pandas} – for CSV data storage  
+  \item \textbf{Matplotlib} – for visualization  
+\end{itemize}
+
+\section{System Workflow}
+\begin{enumerate}
+  \item User enters details in GUI.  
+  \item Data is saved to a CSV file.  
+  \item Visualization button plots graphs from stored data.  
+\end{enumerate}
+
+\section{Key Code Snippet}
+\begin{lstlisting}[language=Python]
+def add_record(name, age, contact, service):
+    df = pd.DataFrame([[name, age, contact, service]],
+                      columns=['Name', 'Age', 'Contact', 'Service'])
+    df.to_csv('citizens.csv', mode='a', header=False, index=False)
+
+def visualize_data():
+    df = pd.read_csv('citizens.csv',
+                     names=['Name', 'Age', 'Contact', 'Service'])
+    df['Age'].hist()
+    plt.xlabel('Age')
+    plt.ylabel('Count')
+    plt.show()
+\end{lstlisting}
+
+\section{Outcome}
+The system stores data accurately and visualizes it instantly through bar graphs and histograms.  
+It proved how Python can handle small-scale e-governance data effectively.
+
+% ---------- CHAPTER 12 ----------
+\chapter{Results and Learning Outcomes}
+\section{Results}
+\begin{itemize}
+  \item Data entry and visualization worked smoothly.  
+  \item CSV records were validated and stored correctly.  
+  \item GUI was simple, clean, and responsive.  
+\end{itemize}
+
+\section{Learning Outcomes}
+\begin{itemize}
+  \item Stronger understanding of Python programming concepts.  
+  \item Exposure to real-world software workflow.  
+  \item Improved analytical and debugging skills.  
+  \item Experience using popular libraries for data handling and visualization.  
+\end{itemize}
+
+% ---------- CHAPTER 13 ----------
+\chapter{Conclusion}
+The Python internship at CEG, Jaipur, was a valuable experience that combined academic learning with hands-on practice.  
+Through consistent training, problem-solving, and a final project, I learned how to apply Python concepts to real-world tasks.  
+This internship has strengthened my confidence to take on advanced areas such as Data Science, Artificial Intelligence, and Web Automation.
+
+% ---------- CHAPTER 14 ----------
+\chapter{References}
+\begin{enumerate}
+  \item Python Documentation: \url{https://docs.python.org/3/}
+  \item NumPy: \url{https://numpy.org/doc/}
+  \item Pandas: \url{https://pandas.pydata.org/docs/}
+  \item Matplotlib: \url{https://matplotlib.org/stable/contents.html}
+  \item Tkinter: \url{https://docs.python.org/3/library/tkinter.html}
+  \item Centre for Electronic Governance, Jaipur: \url{https://ceg.rajasthan.gov.in/}
+\end{enumerate}
+
+% ---------- APPENDIX ----------
+\appendix
+\chapter{Appendix}
+\section*{Future Enhancements}
+\begin{itemize}
+  \item Add database connectivity (MySQL or SQLite).  
+  \item Create login authentication for multiple users.  
+  \item Improve visualization with dashboards.  
+\end{itemize}
+
+\vfill
+\begin{center}
+\textit{End of Report}
+\end{center}
+
+\end{document}
